@@ -277,24 +277,101 @@ function crearNuevaSemana() {
   renderAsistencia();
 }
 
+/* ─── GitHub API ─────────────────────────────── */
+const GH_OWNER = 'nicollanos12';
+const GH_REPO  = 'champions-stars-league';
+const GH_FILE  = 'data.json';
+
+function getToken() { return localStorage.getItem('gh_token'); }
+function setToken(t) { localStorage.setItem('gh_token', t); }
+function clearToken() { localStorage.removeItem('gh_token'); }
+
+async function pushToGitHub(jsonStr) {
+  const token = getToken();
+  const headers = { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' };
+
+  // Obtener SHA actual del archivo
+  const getRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`, { headers });
+  if (!getRes.ok) { clearToken(); throw new Error(getRes.status); }
+  const { sha } = await getRes.json();
+
+  // Subir archivo actualizado
+  const content = btoa(unescape(encodeURIComponent(jsonStr)));
+  const putRes  = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`, {
+    method: 'PUT', headers,
+    body: JSON.stringify({
+      message: `Datos actualizados ${new Date().toLocaleString('es-CL')}`,
+      content, sha,
+    }),
+  });
+  if (!putRes.ok) { clearToken(); throw new Error(putRes.status); }
+}
+
+/* ─── Modal token ────────────────────────────── */
+const modalToken  = document.getElementById('modal-token');
+const inputToken  = document.getElementById('input-token');
+const tokenError  = document.getElementById('token-error');
+let pendingSave   = false;
+
+document.getElementById('btn-token-ok').addEventListener('click', async () => {
+  const t = inputToken.value.trim();
+  if (!t) return;
+  setToken(t);
+  tokenError.classList.add('hidden');
+  modalToken.classList.add('hidden');
+  if (pendingSave) { pendingSave = false; ejecutarGuardado(); }
+});
+document.getElementById('btn-token-cancel').addEventListener('click', () => {
+  modalToken.classList.add('hidden');
+  pendingSave = false;
+});
+
 /* ─── Guardar ────────────────────────────────── */
 document.getElementById('btn-save').addEventListener('click', () => {
-  appData.ultima_actualizacion = new Date().toISOString().replace('T', 'T').split('.')[0];
-
-  const json = JSON.stringify(appData, null, 2);
-  const blob = new Blob([json], { type: 'application/json' });
-  const url  = URL.createObjectURL(blob);
-
-  const link = document.getElementById('btn-export');
-  link.href  = url;
-  link.classList.remove('hidden');
-
-  const msg = document.getElementById('save-msg');
-  if (msg) msg.textContent = '✅ Listo. Descarga el archivo y sube a GitHub.';
-
-  document.getElementById('fecha-update').textContent = fmtDateTime(appData.ultima_actualizacion);
-  renderRanking();
+  if (!getToken()) {
+    pendingSave = true;
+    inputToken.value = '';
+    tokenError.classList.add('hidden');
+    modalToken.classList.remove('hidden');
+    setTimeout(() => inputToken.focus(), 100);
+  } else {
+    ejecutarGuardado();
+  }
 });
+
+async function ejecutarGuardado() {
+  appData.ultima_actualizacion = new Date().toISOString().split('.')[0];
+  const json = JSON.stringify(appData, null, 2);
+
+  const btnSave = document.getElementById('btn-save');
+  const msg     = document.getElementById('save-msg');
+  btnSave.disabled = true;
+  btnSave.textContent = '⏳ Guardando...';
+  if (msg) msg.textContent = '';
+
+  try {
+    await pushToGitHub(json);
+    btnSave.textContent = '✅ Guardado';
+    if (msg) msg.textContent = '¡Datos actualizados en GitHub!';
+    document.getElementById('fecha-update').textContent = fmtDateTime(appData.ultima_actualizacion);
+    renderRanking();
+  } catch (err) {
+    btnSave.textContent = '❌ Error — reintenta';
+    if (msg) msg.textContent = 'No se pudo guardar. Verifica el token.';
+    tokenError.classList.remove('hidden');
+    // Ofrecer respaldo local
+    const blob = new Blob([json], { type: 'application/json' });
+    const link = document.getElementById('btn-export');
+    link.href  = URL.createObjectURL(blob);
+    link.classList.remove('hidden');
+  } finally {
+    setTimeout(() => {
+      btnSave.disabled = false;
+      if (btnSave.textContent !== '❌ Error — reintenta')
+        btnSave.textContent = '☁️ Guardar en GitHub';
+    }, 3000);
+  }
+}
 
 /* ════════════════════════════════════════════════
    CONTRASEÑA / EDIT MODE
