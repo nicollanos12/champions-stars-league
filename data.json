@@ -1,0 +1,63 @@
+{
+  "ultima_actualizacion": "2026-04-11T00:00:00",
+  "clave_admin": "Tabancozi2026",
+  "patrullas": {
+    "tigre": {
+      "nombre": "Patrulla Tigre",
+      "color": "#FF6B35",
+      "semanas": []
+    },
+    "tricahue": {
+      "nombre": "Patrulla Tricahue",
+      "color": "#4ECDC4",
+      "semanas": []
+    },
+    "koala": {
+      "nombre": "Patrulla Koala",
+      "color": "#45B7D1",
+      "semanas": []
+    },
+    "panda": {
+      "nombre": "Patrulla Panda",
+      "color": "#96CEB4",
+      "semanas": []
+    }
+  },
+  "miembros": {
+    "tigre": [
+      "Colomba Ignacia Muñoz Zavala",
+      "Fernanda Linares Muñoz",
+      "Trinidad Pedrosa Moratelli",
+      "Maite Avalloni Gerald"
+    ],
+    "koala": [
+      "Paz Antonia Fernández Astudillo",
+      "Amparo Orellana Gonzales",
+      "Magdalena Campos Burgos",
+      "Colomba Campillay Ibarra",
+      "Lia Padilla Miranda",
+      "Javiera Antonia Salazar Caceres"
+    ],
+    "tricahue": [
+      "María Ignacia Olivares Quiroz",
+      "Isabella Baselli Nixon",
+      "Maite Padilla Mardones",
+      "Sofia Fernández Astudillo",
+      "Catalina Barril Fernandez",
+      "Isabella Herrera Navarrete",
+      "María José Palma Valenzuela"
+    ],
+    "panda": [
+      "Matilda Lizana Ortega",
+      "Josefa Marzolo Prado",
+      "Emilia Miranda Becerra",
+      "Diana Yurjevic González",
+      "Sophia Castillo Fuentes",
+      "Maite Vera Pineda",
+      "Amanda Roa Uribe"
+    ]
+  },
+  "asistencia": {
+    "1": {"fecha": "2026-04-11", "tigre": [], "koala": [], "tricahue": [], "panda": []}
+  }
+}
