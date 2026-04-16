@@ -501,7 +501,9 @@ function crearActividad() {
    ════════════════════════════════════════════════ */
 async function loadData() {
   try {
-    const res  = await fetch(`data.json?t=${Date.now()}`);
+    // Cargar siempre desde GitHub para evitar caché de Pages
+    const url = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/${GH_FILE}?t=${Date.now()}`;
+    const res = await fetch(url);
     if (!res.ok) throw new Error('No se pudo cargar data.json');
     appData = await res.json();
 
