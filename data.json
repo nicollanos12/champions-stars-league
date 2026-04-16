@@ -1,26 +1,54 @@
 {
-  "ultima_actualizacion": "2026-04-11T00:00:00",
+  "ultima_actualizacion": "2026-04-16T16:53:36",
   "clave_admin": "Tabancozi2026",
   "patrullas": {
     "tigre": {
       "nombre": "Patrulla Tigre",
       "color": "#FF6B35",
-      "semanas": []
+      "semanas": [
+        {
+          "semana": 1,
+          "fecha": "2026-04-11",
+          "puntos": 22,
+          "actividad": "Conociendo Scout"
+        }
+      ]
     },
     "tricahue": {
       "nombre": "Patrulla Tricahue",
       "color": "#4ECDC4",
-      "semanas": []
+      "semanas": [
+        {
+          "semana": 1,
+          "fecha": "2026-04-11",
+          "puntos": 23,
+          "actividad": "Conociendo Scout"
+        }
+      ]
     },
     "koala": {
       "nombre": "Patrulla Koala",
       "color": "#45B7D1",
-      "semanas": []
+      "semanas": [
+        {
+          "semana": 1,
+          "fecha": "2026-04-11",
+          "puntos": 25,
+          "actividad": "Conociendo Scout"
+        }
+      ]
     },
     "panda": {
       "nombre": "Patrulla Panda",
       "color": "#96CEB4",
-      "semanas": []
+      "semanas": [
+        {
+          "semana": 1,
+          "fecha": "2026-04-11",
+          "puntos": 24,
+          "actividad": "Conociendo Scout"
+        }
+      ]
     }
   },
   "miembros": {
@@ -58,6 +86,32 @@
     ]
   },
   "asistencia": {
-    "1": {"fecha": "2026-04-11", "tigre": [], "koala": [], "tricahue": [], "panda": []}
+    "1": {
+      "fecha": "2026-04-11",
+      "tigre": [
+        "Colomba Ignacia Muñoz Zavala",
+        "Fernanda Linares Muñoz"
+      ],
+      "koala": [
+        "Paz Antonia Fernández Astudillo",
+        "Amparo Orellana Gonzales",
+        "Colomba Campillay Ibarra",
+        "Lia Padilla Miranda",
+        "Javiera Antonia Salazar Caceres"
+      ],
+      "tricahue": [
+        "María Ignacia Olivares Quiroz",
+        "Isabella Baselli Nixon",
+        "Sofia Fernández Astudillo",
+        "Catalina Barril Fernandez"
+      ],
+      "panda": [
+        "Matilda Lizana Ortega",
+        "Josefa Marzolo Prado",
+        "Diana Yurjevic González",
+        "Sophia Castillo Fuentes",
+        "Maite Vera Pineda"
+      ]
+    }
   }
 }
