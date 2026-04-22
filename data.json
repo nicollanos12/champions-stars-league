@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-04-16T16:53:36",
+  "ultima_actualizacion": "2026-04-22T00:01:45",
   "clave_admin": "Tabancozi2026",
   "patrullas": {
     "tigre": {
@@ -111,6 +111,35 @@
         "Diana Yurjevic González",
         "Sophia Castillo Fuentes",
         "Maite Vera Pineda"
+      ]
+    },
+    "2": {
+      "fecha": "2026-04-18",
+      "tigre": [
+        "Colomba Ignacia Muñoz Zavala",
+        "Fernanda Linares Muñoz",
+        "Trinidad Pedrosa Moratelli",
+        "Maite Avalloni Gerald"
+      ],
+      "tricahue": [
+        "María Ignacia Olivares Quiroz",
+        "Isabella Baselli Nixon",
+        "Sofia Fernández Astudillo",
+        "Catalina Barril Fernandez"
+      ],
+      "koala": [
+        "Amparo Orellana Gonzales",
+        "Colomba Campillay Ibarra",
+        "Lia Padilla Miranda",
+        "Javiera Antonia Salazar Caceres"
+      ],
+      "panda": [
+        "Matilda Lizana Ortega",
+        "Josefa Marzolo Prado",
+        "Emilia Miranda Becerra",
+        "Sophia Castillo Fuentes",
+        "Maite Vera Pineda",
+        "Amanda Roa Uribe"
       ]
     }
   }
